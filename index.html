@@ -11,9 +11,6 @@
 <title>NEXUS | Music Note 🎵</title>
 
 <style>
-/* =====================================
-   GLOBAL
-===================================== */
 * {
     margin: 0;
     padding: 0;
@@ -25,27 +22,14 @@ body {
     color: white;
 }
 
-button, input {
-    font-family: inherit;
-}
+button, input { font-family: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
 
-button {
-    cursor: pointer;
-}
+/* ================= LOGIN ================= */
 
-.hidden {
-    display: none !important;
-}
-
-/* =====================================
-   NEXUS LOGIN THEME
-===================================== */
 #loginApp {
     --cyan: #00f5ff;
-    --purple: #a855f7;
-    --pink: #ff36c7;
-    --bg: #050510;
-
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -98,9 +82,7 @@ button {
 }
 
 @keyframes nexusFloat {
-    to {
-        transform: translate(80px,-60px) scale(1.2);
-    }
+    to { transform: translate(80px,-60px) scale(1.2); }
 }
 
 #particles {
@@ -134,9 +116,8 @@ button {
     border-radius: 25px;
     background: rgba(12,13,34,.82);
     backdrop-filter: blur(22px);
-    box-shadow:
-        0 0 45px rgba(0,245,255,.08),
-        inset 0 0 25px rgba(168,85,247,.06);
+    box-shadow: 0 0 45px rgba(0,245,255,.08),
+                inset 0 0 25px rgba(168,85,247,.06);
     overflow: hidden;
     animation: nexusAppear .8s ease both;
 }
@@ -148,9 +129,7 @@ button {
     height: 2px;
     left: -50%;
     top: 0;
-    background: linear-gradient(
-        90deg,transparent,#00f5ff,#ff36c7,transparent
-    );
+    background: linear-gradient(90deg,transparent,#00f5ff,#ff36c7,transparent);
     animation: nexusScan 5s linear infinite;
 }
 
@@ -179,9 +158,7 @@ button {
     transform: rotate(-5deg);
 }
 
-.login-logo span {
-    transform: rotate(5deg);
-}
+.login-logo span { transform: rotate(5deg); }
 
 .login-card h1 {
     text-align: center;
@@ -201,9 +178,7 @@ button {
     margin: 10px 0 30px;
 }
 
-.login-card .field {
-    margin-bottom: 20px;
-}
+.login-card .field { margin-bottom: 20px; }
 
 .login-card label {
     display: block;
@@ -251,9 +226,7 @@ button {
     font-size: 14px;
 }
 
-.login-card input::placeholder {
-    color: #686c8a;
-}
+.login-card input::placeholder { color: #686c8a; }
 
 .login-card .eye {
     border: none;
@@ -314,10 +287,7 @@ button {
     box-shadow: 0 0 25px rgba(0,245,255,.35);
 }
 
-.login-btn:disabled {
-    opacity: .7;
-    cursor: wait;
-}
+.login-btn:disabled { opacity: .7; cursor: wait; }
 
 .login-card .divider {
     display: flex;
@@ -358,9 +328,7 @@ button {
     margin-top: 25px;
 }
 
-#message,
-#registerMessage,
-#forgotMessage {
+#message, #registerMessage, #forgotMessage {
     min-height: 18px;
     font-size: 12px;
     text-align: center;
@@ -412,15 +380,8 @@ button {
     color: #00f5ff;
 }
 
-@media(max-width:420px) {
-    .login-card { padding: 30px 22px; }
-    .login-card h1 { font-size: 25px; }
-    .login-card .options { font-size: 11px; }
-}
+/* ================= MUSIC NOTE ================= */
 
-/* =====================================
-   MUSIC NOTE THEME
-===================================== */
 #musicApp {
     --music-bg: #07051c;
     --panel: #10102d;
@@ -471,9 +432,7 @@ button {
     font-style: italic;
 }
 
-#musicApp .music-logo h1 span {
-    color: var(--pink);
-}
+#musicApp .music-logo h1 span { color: var(--pink); }
 
 #musicApp .music-logo p {
     color: #aaa6cf;
@@ -512,16 +471,14 @@ button {
 #musicApp .profileTag {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     font-weight: bold;
 }
 
-#musicApp .profileImage {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #a44ce8;
+#musicApp .profileName {
+    color: #00f5ff;
+    font-size: 17px;
+    text-shadow: 0 0 12px #00f5ff66;
 }
 
 #musicApp main {
@@ -672,11 +629,7 @@ button {
 }
 
 #musicApp .whatsapp { background: #079665; }
-
-#musicApp .download {
-    background: linear-gradient(120deg,#e62fbc,#763cff);
-}
-
+#musicApp .download { background: linear-gradient(120deg,#e62fbc,#763cff); }
 #musicApp .fullSong {
     background: linear-gradient(120deg,#ed263e,#b50972);
     box-shadow: 0 0 18px #ed263e33;
@@ -832,11 +785,13 @@ button {
 }
 
 @media(max-width:450px) {
+    .login-card { padding: 30px 22px; }
+    .login-card h1 { font-size: 25px; }
+    .login-card .options { font-size: 11px; }
+
     #musicApp header { padding: 12px 4%; }
     #musicApp .music-logo-icon { font-size: 35px; }
     #musicApp .music-logo h1 { font-size: 22px; }
-    #musicApp .profileImage { width: 43px; height: 43px; }
-    #musicApp .profileName { display: none; }
     #musicApp main {
         width: 92%;
         gap: 22px;
@@ -864,9 +819,7 @@ button {
 
 <body>
 
-<!-- =====================================
-     NEXUS LOGIN APPLICATION
-===================================== -->
+<!-- ================= LOGIN APP ================= -->
 
 <div id="loginApp">
 
@@ -885,7 +838,8 @@ button {
         <h1>Music Note Login</h1>
         <p class="login-subtitle">YOUR DIGITAL UNIVERSE</p>
 
-        <!-- LOGIN SCREEN -->
+        <!-- LOGIN -->
+
         <section id="loginScreen">
 
             <form id="loginForm">
@@ -895,15 +849,11 @@ button {
                     <div class="input-wrap">
                         <span class="symbol">☎</span>
                         <span class="country-code">🇮🇳 +91</span>
-                        <input
-                            type="tel"
-                            id="mobile"
+                        <input type="tel" id="mobile"
                             placeholder="Enter mobile number"
-                            maxlength="10"
-                            inputmode="numeric"
+                            maxlength="10" inputmode="numeric"
                             autocomplete="tel-national"
-                            pattern="[6-9][0-9]{9}"
-                            required>
+                            pattern="[6-9][0-9]{9}" required>
                     </div>
                 </div>
 
@@ -911,16 +861,11 @@ button {
                     <label for="password">PASSWORD</label>
                     <div class="input-wrap">
                         <span class="symbol">⌑</span>
-                        <input
-                            type="password"
-                            id="password"
+                        <input type="password" id="password"
                             placeholder="Enter your password"
                             autocomplete="current-password"
-                            minlength="6"
-                            required>
-                        <button
-                            type="button"
-                            class="eye"
+                            minlength="6" required>
+                        <button type="button" class="eye"
                             id="togglePassword"
                             aria-label="Show password">◎</button>
                     </div>
@@ -955,31 +900,39 @@ button {
 
         </section>
 
-        <!-- REGISTER SCREEN -->
+        <!-- REGISTER -->
+
         <section id="registerScreen" class="hidden">
 
             <h2 class="screen-title">CREATE ACCOUNT</h2>
 
             <p class="screen-description">
-                Register with your mobile number and create a password.
+                Create your Music Note account.
             </p>
 
             <form id="registerForm">
+
+                <div class="field">
+                    <label for="regUsername">USERNAME</label>
+                    <div class="input-wrap">
+                        <span class="symbol">♙</span>
+                        <input type="text" id="regUsername"
+                            placeholder="Enter your username"
+                            minlength="2" maxlength="30"
+                            autocomplete="username" required>
+                    </div>
+                </div>
 
                 <div class="field">
                     <label for="regMobile">MOBILE NUMBER</label>
                     <div class="input-wrap">
                         <span class="symbol">☎</span>
                         <span class="country-code">+91</span>
-                        <input
-                            type="tel"
-                            id="regMobile"
+                        <input type="tel" id="regMobile"
                             placeholder="10-digit mobile number"
-                            maxlength="10"
-                            inputmode="numeric"
+                            maxlength="10" inputmode="numeric"
                             pattern="[6-9][0-9]{9}"
-                            autocomplete="tel-national"
-                            required>
+                            autocomplete="tel-national" required>
                     </div>
                 </div>
 
@@ -987,12 +940,9 @@ button {
                     <label for="regPassword">CREATE PASSWORD</label>
                     <div class="input-wrap">
                         <span class="symbol">⌑</span>
-                        <input
-                            type="password"
-                            id="regPassword"
+                        <input type="password" id="regPassword"
                             placeholder="Minimum 6 characters"
-                            minlength="6"
-                            autocomplete="new-password"
+                            minlength="6" autocomplete="new-password"
                             required>
                     </div>
                 </div>
@@ -1001,12 +951,9 @@ button {
                     <label for="confirmPassword">CONFIRM PASSWORD</label>
                     <div class="input-wrap">
                         <span class="symbol">⌑</span>
-                        <input
-                            type="password"
-                            id="confirmPassword"
+                        <input type="password" id="confirmPassword"
                             placeholder="Enter password again"
-                            minlength="6"
-                            autocomplete="new-password"
+                            minlength="6" autocomplete="new-password"
                             required>
                     </div>
                 </div>
@@ -1025,7 +972,8 @@ button {
 
         </section>
 
-        <!-- FORGOT PASSWORD SCREEN -->
+        <!-- FORGOT PASSWORD -->
+
         <section id="forgotScreen" class="hidden">
 
             <h2 class="screen-title">RESET PASSWORD</h2>
@@ -1042,14 +990,10 @@ button {
                     <div class="input-wrap">
                         <span class="symbol">☎</span>
                         <span class="country-code">+91</span>
-                        <input
-                            type="tel"
-                            id="forgotMobile"
+                        <input type="tel" id="forgotMobile"
                             placeholder="Enter mobile number"
-                            maxlength="10"
-                            inputmode="numeric"
-                            pattern="[6-9][0-9]{9}"
-                            required>
+                            maxlength="10" inputmode="numeric"
+                            pattern="[6-9][0-9]{9}" required>
                     </div>
                 </div>
 
@@ -1073,14 +1017,10 @@ button {
         </div>
 
     </main>
-
 </div>
 
 
-<!-- =====================================
-     MUSIC NOTE APPLICATION
-     Hidden until successful login
-===================================== -->
+<!-- ================= MUSIC NOTE APP ================= -->
 
 <div id="musicApp" class="hidden">
 
@@ -1096,19 +1036,16 @@ button {
 
         <form class="searchBox" id="searchForm">
             <span>⌕</span>
-            <input
-                id="searchInput"
-                type="search"
-                placeholder="Search songs or artists..."
-                required>
+            <input id="searchInput" type="search"
+                placeholder="Search songs or artists..." required>
             <button type="submit">Search</button>
         </form>
 
         <div class="profileTag">
 
-            
-
-            <span class="profileName" id="profileName">Sugat</span>
+            <span class="profileName" id="profileName">
+                Hi, Username 👋
+            </span>
 
             <button class="logoutMusic" id="musicLogout">
                 Logout ↗
@@ -1120,24 +1057,18 @@ button {
 
     <main>
 
-        <!-- MUSIC PLAYER -->
         <section class="player">
 
             <div class="coverBox">
 
-                <img
-                    id="cover"
-                    class="cover"
+                <img id="cover" class="cover"
                     src="https://placehold.co/700x700/171238/f2b5ff?text=Music+Note"
                     alt="Album artwork">
 
                 <div class="nameTag">
 
-                    <img
-                        id="tagImage"
-                        class="tagImage"
-                        src="sugat.jpg"
-                        alt="Profile">
+                    <img id="tagImage" class="tagImage"
+                        src="sugat.jpg" alt="Profile">
 
                     <div class="tagText">
                         <strong id="tagName">Sugat</strong>
@@ -1148,9 +1079,7 @@ button {
 
             </div>
 
-            <h2 class="songTitle" id="songTitle">
-                Search a Song
-            </h2>
+            <h2 class="songTitle" id="songTitle">Search a Song</h2>
 
             <p class="artist" id="artist">
                 Your favourite music starts here
@@ -1162,12 +1091,8 @@ button {
 
             <div class="progressArea">
 
-                <input
-                    id="progress"
-                    type="range"
-                    min="0"
-                    max="100"
-                    value="0">
+                <input id="progress" type="range"
+                    min="0" max="100" value="0">
 
                 <div class="timeRow">
                     <span id="currentTime">0:00</span>
@@ -1177,13 +1102,11 @@ button {
             </div>
 
             <div class="controls">
-
                 <button class="controlBtn" id="likeBtn">♡</button>
                 <button class="controlBtn" id="prevBtn">|◀</button>
                 <button class="playBtn" id="playBtn">▶</button>
                 <button class="controlBtn" id="nextBtn">▶|</button>
                 <button class="controlBtn" id="muteBtn">🔊</button>
-
             </div>
 
             <button class="autoPlayBtn on" id="autoPlayBtn">
@@ -1216,9 +1139,7 @@ button {
 
             <div class="nowPlaying">
 
-                <img
-                    id="nowCover"
-                    class="nowCover"
+                <img id="nowCover" class="nowCover"
                     src="https://placehold.co/100x100/171238/f2b5ff?text=♫"
                     alt="">
 
@@ -1232,7 +1153,6 @@ button {
 
         </section>
 
-        <!-- SEARCH RESULTS -->
         <aside class="sidePanel">
 
             <div class="panelHeader">
@@ -1241,14 +1161,12 @@ button {
             </div>
 
             <div class="results" id="results">
-
                 <div class="empty">
                     🎵<br>
                     Search any song to begin.
                     <br>
                     Try Arijit Singh, Tum Se, Kesariya.
                 </div>
-
             </div>
 
         </aside>
@@ -1267,11 +1185,16 @@ button {
 
 
 <script>
+
 /* =====================================
-   NEXUS LOGIN JAVASCRIPT
+   NEXUS AUTHENTICATION SYSTEM
 ===================================== */
 
-/* ANIMATED STARS */
+/* IMPORTANT: Declare before session restoration */
+
+let musicInitialized = false;
+
+/* PARTICLES */
 
 const particles = document.getElementById("particles");
 
@@ -1303,6 +1226,12 @@ const password = document.getElementById("password");
 const remember = document.getElementById("remember");
 const message = document.getElementById("message");
 
+/* STORAGE KEYS */
+
+const ACCOUNTS_KEY = "nexus_accounts";
+const SESSION_KEY = "nexus_auth_session";
+const REMEMBER_KEY = "nexus_remembered_mobile";
+
 /* SCREEN NAVIGATION */
 
 function showLoginScreen(screen) {
@@ -1315,8 +1244,6 @@ function showLoginScreen(screen) {
 
     message.textContent = "";
 }
-
-/* MESSAGES */
 
 function showMessage(text,color="#00f5ff") {
 
@@ -1337,16 +1264,14 @@ function cleanMobile(input) {
 mobile.addEventListener("input",() => cleanMobile(mobile));
 
 document.getElementById("regMobile").addEventListener(
-    "input",
-    e => cleanMobile(e.target)
+    "input",e => cleanMobile(e.target)
 );
 
 document.getElementById("forgotMobile").addEventListener(
-    "input",
-    e => cleanMobile(e.target)
+    "input",e => cleanMobile(e.target)
 );
 
-/* SHOW / HIDE PASSWORD */
+/* SHOW PASSWORD */
 
 document.getElementById("togglePassword").addEventListener(
     "click",
@@ -1365,22 +1290,23 @@ document.getElementById("togglePassword").addEventListener(
     }
 );
 
-/* ACCOUNT STORAGE
-   DEMO ONLY - NOT PRODUCTION AUTHENTICATION
-*/
+/* ACCOUNT STORAGE */
 
 function getAccounts() {
 
     try {
 
-        return JSON.parse(
-            localStorage.getItem("nexus_accounts") || "{}"
+        const accounts = JSON.parse(
+            localStorage.getItem(ACCOUNTS_KEY) || "{}"
         );
+
+        return accounts && typeof accounts === "object"
+            ? accounts
+            : {};
 
     } catch(error) {
 
         return {};
-
     }
 }
 
@@ -1389,6 +1315,7 @@ function getAccounts() {
 async function hashPassword(value) {
 
     if (!window.crypto || !crypto.subtle) {
+
         throw new Error(
             "Secure browser cryptography unavailable. Use HTTPS or localhost."
         );
@@ -1417,7 +1344,7 @@ document.getElementById("signup").addEventListener(
     }
 );
 
-/* REGISTER */
+/* REGISTER ACCOUNT */
 
 document.getElementById("registerForm").addEventListener(
     "submit",
@@ -1425,19 +1352,25 @@ document.getElementById("registerForm").addEventListener(
 
         e.preventDefault();
 
-        const number =
-            document.getElementById("regMobile").value;
+        const username = document.getElementById("regUsername")
+            .value.trim();
 
-        const pass =
-            document.getElementById("regPassword").value;
+        const number = document.getElementById("regMobile").value;
 
-        const confirm =
-            document.getElementById("confirmPassword").value;
+        const pass = document.getElementById("regPassword").value;
 
-        const output =
-            document.getElementById("registerMessage");
+        const confirm = document.getElementById("confirmPassword").value;
+
+        const output = document.getElementById("registerMessage");
 
         output.style.color = "#ffcc66";
+
+        if (username.length < 2) {
+
+            output.textContent = "Enter a valid username.";
+
+            return;
+        }
 
         if (!validMobile(number)) {
 
@@ -1457,8 +1390,7 @@ document.getElementById("registerForm").addEventListener(
 
         if (pass !== confirm) {
 
-            output.textContent =
-                "Passwords do not match.";
+            output.textContent = "Passwords do not match.";
 
             return;
         }
@@ -1477,12 +1409,16 @@ document.getElementById("registerForm").addEventListener(
 
             const passwordHash = await hashPassword(pass);
 
+            /* SAVE USERNAME WITH ACCOUNT */
+
             accounts[number] = {
-                passwordHash: passwordHash
+                username: username,
+                passwordHash: passwordHash,
+                createdAt: new Date().toISOString()
             };
 
             localStorage.setItem(
-                "nexus_accounts",
+                ACCOUNTS_KEY,
                 JSON.stringify(accounts)
             );
 
@@ -1501,7 +1437,8 @@ document.getElementById("registerForm").addEventListener(
                 password.value = "";
 
                 showMessage(
-                    "Account created. Login to open Music Note.",
+                    "Welcome " + username +
+                    "! Your account is ready. Please login.",
                     "#3cffae"
                 );
 
@@ -1515,25 +1452,71 @@ document.getElementById("registerForm").addEventListener(
     }
 );
 
+/* CREATE PERSISTENT LOGIN SESSION */
+
+function saveSession(userNumber,username,isGuest=false) {
+
+    const session = {
+        mobile: userNumber || "",
+        username: username || "Demo Guest",
+        guest: isGuest,
+        loggedInAt: new Date().toISOString()
+    };
+
+    /*
+       localStorage keeps the user logged in
+       after refresh and browser restart.
+    */
+
+    localStorage.setItem(
+        SESSION_KEY,
+        JSON.stringify(session)
+    );
+}
+
+/* GET SAVED SESSION */
+
+function getSavedSession() {
+
+    try {
+
+        const session = JSON.parse(
+            localStorage.getItem(SESSION_KEY) || "null"
+        );
+
+        if (!session || typeof session !== "object") {
+            return null;
+        }
+
+        return session;
+
+    } catch(error) {
+
+        return null;
+    }
+}
+
 /* OPEN MUSIC NOTE */
 
-function openMusicNote(userNumber,isGuest=false) {
+function openMusicNote(userNumber,username,isGuest=false) {
 
-    const profileName = isGuest
-        ? "Demo Guest"
-        : "+91 " + userNumber;
+    const greeting = isGuest
+        ? "Hi, Demo Guest 👋"
+        : "Hi, " + username + " 👋";
 
+    // Login profile shows the actual account username
     document.getElementById("profileName").textContent =
-        profileName;
+        greeting;
 
-    document.getElementById("tagName").textContent =
-        isGuest ? "Sugat" : "Sugat";
+    // Music Note artwork label ALWAYS displays Sugat
+    document.getElementById("tagName").textContent = "Sugat";
 
     loginApp.classList.add("hidden");
 
     musicApp.classList.remove("hidden");
 
-    document.title = "Music Note 🎵 | Full Music Player";
+    document.title =
+        "Music Note 🎵 | " + (username || "Demo Guest");
 
     window.scrollTo(0,0);
 
@@ -1541,7 +1524,6 @@ function openMusicNote(userNumber,isGuest=false) {
         initializeMusicPlayer();
     }
 }
-
 /* LOGIN */
 
 loginForm.addEventListener("submit",async e => {
@@ -1549,6 +1531,7 @@ loginForm.addEventListener("submit",async e => {
     e.preventDefault();
 
     const number = mobile.value;
+
     const pass = password.value;
 
     if (!validMobile(number)) {
@@ -1574,6 +1557,7 @@ loginForm.addEventListener("submit",async e => {
     const loginBtn = document.getElementById("loginBtn");
 
     loginBtn.disabled = true;
+
     loginBtn.textContent = "CONNECTING...";
 
     showMessage(
@@ -1609,25 +1593,31 @@ loginForm.addEventListener("submit",async e => {
             return;
         }
 
+        /*
+           GET USERNAME FROM REGISTERED ACCOUNT
+        */
+
+        const username = account.username || "Music Lover";
+
+        /*
+           SAVE SESSION PERMANENTLY UNTIL LOGOUT
+           Remember me is no longer required for this.
+        */
+
+        saveSession(number,username,false);
+
         if (remember.checked) {
 
-            localStorage.setItem(
-                "nexus_remembered_mobile",
-                number
-            );
+            localStorage.setItem(REMEMBER_KEY,number);
 
         } else {
 
-            localStorage.removeItem(
-                "nexus_remembered_mobile"
-            );
+            localStorage.removeItem(REMEMBER_KEY);
         }
-
-        
 
         password.value = "";
 
-        openMusicNote(number);
+        openMusicNote(number,username,false);
 
     } catch(error) {
 
@@ -1636,19 +1626,19 @@ loginForm.addEventListener("submit",async e => {
     } finally {
 
         loginBtn.disabled = false;
+
         loginBtn.textContent = "INITIALIZE LOGIN ↗";
     }
 });
 
 /* REMEMBER MOBILE */
 
-const savedMobile = localStorage.getItem(
-    "nexus_remembered_mobile"
-);
+const savedMobile = localStorage.getItem(REMEMBER_KEY);
 
 if (savedMobile && validMobile(savedMobile)) {
 
     mobile.value = savedMobile;
+
     remember.checked = true;
 }
 
@@ -1684,8 +1674,7 @@ document.getElementById("forgotForm").addEventListener(
 
             output.style.color = "#ff6688";
 
-            output.textContent =
-                "Enter a valid mobile number.";
+            output.textContent = "Enter a valid mobile number.";
 
             return;
         }
@@ -1725,12 +1714,9 @@ document.getElementById("guestBtn").addEventListener(
     "click",
     () => {
 
-        sessionStorage.setItem(
-            "nexus_session_guest",
-            "true"
-        );
+        saveSession("","Demo Guest",true);
 
-        openMusicNote("",true);
+        openMusicNote("","Demo Guest",true);
     }
 );
 
@@ -1741,9 +1727,17 @@ function logoutNexus() {
     const audioElement = document.getElementById("audio");
 
     if (audioElement) {
+
         audioElement.pause();
+
         audioElement.currentTime = 0;
     }
+
+    /*
+       REMOVE PERSISTENT SESSION
+    */
+
+    localStorage.removeItem(SESSION_KEY);
 
     sessionStorage.removeItem("nexus_session_mobile");
     sessionStorage.removeItem("nexus_session_guest");
@@ -1751,9 +1745,10 @@ function logoutNexus() {
     password.value = "";
 
     musicApp.classList.add("hidden");
+
     loginApp.classList.remove("hidden");
 
-    document.title = "NEXUS | Mobile Authentication";
+    document.title = "NEXUS | Music Note Login";
 
     showLoginScreen(loginScreen);
 
@@ -1770,31 +1765,60 @@ document.getElementById("musicLogout").addEventListener(
     logoutNexus
 );
 
-/* RESTORE SESSION */
+/* RESTORE SAVED SESSION */
 
-const activeMobile = sessionStorage.getItem(
-    "nexus_session_mobile"
-);
+function restoreSession() {
 
-const guestSession = sessionStorage.getItem(
-    "nexus_session_guest"
-);
+    const session = getSavedSession();
 
-if (activeMobile && validMobile(activeMobile)) {
+    if (!session) return;
 
-    openMusicNote(activeMobile);
+    if (session.guest === true) {
 
-} else if (guestSession === "true") {
+        openMusicNote("","Demo Guest",true);
 
-    openMusicNote("",true);
+        return;
+    }
+
+    const number = session.mobile;
+
+    if (!validMobile(number)) {
+
+        localStorage.removeItem(SESSION_KEY);
+
+        return;
+    }
+
+    /*
+       Check that the account still exists.
+    */
+
+    const accounts = getAccounts();
+
+    const account = accounts[number];
+
+    if (!account) {
+
+        localStorage.removeItem(SESSION_KEY);
+
+        return;
+    }
+
+    /*
+       Always use the latest registered username.
+    */
+
+    const username = account.username || "Music Lover";
+
+    openMusicNote(number,username,false);
 }
+
+restoreSession();
 
 
 /* =====================================
-   MUSIC NOTE JAVASCRIPT
+   MUSIC NOTE PLAYER
 ===================================== */
-
-let musicInitialized = false;
 
 function initializeMusicPlayer() {
 
@@ -1840,7 +1864,6 @@ function initializeMusicPlayer() {
     const nowArtist = document.getElementById("nowArtist");
 
     const autoPlayBtn = document.getElementById("autoPlayBtn");
-
 
     document.getElementById("tagImage").src =
         CONFIG.profileImage;
@@ -1975,11 +1998,8 @@ function initializeMusicPlayer() {
                 <img src="${escapeHTML(song.artwork)}" alt="">
 
                 <span class="resultInfo">
-
                     <strong>${escapeHTML(song.title)}</strong>
-
                     <small>${escapeHTML(song.artist)}</small>
-
                 </span>
 
                 <span class="playSmall">
@@ -2069,9 +2089,7 @@ function initializeMusicPlayer() {
 
             } catch(error) {
 
-                console.log(
-                    "Playback requires user interaction."
-                );
+                console.log("Playback requires user interaction.");
             }
         }
     }
@@ -2129,34 +2147,26 @@ function initializeMusicPlayer() {
             } catch(error) {
 
                 alert("Unable to play preview.");
-
             }
 
         } else {
 
             audio.pause();
-
         }
     });
 
     /* AUDIO EVENTS */
 
     audio.addEventListener("play",() => {
-
         playBtn.textContent = "Ⅱ";
-
     });
 
     audio.addEventListener("pause",() => {
-
         playBtn.textContent = "▶";
-
     });
 
     audio.addEventListener("loadedmetadata",() => {
-
         duration.textContent = formatTime(audio.duration);
-
     });
 
     audio.addEventListener("timeupdate",() => {
@@ -2168,7 +2178,6 @@ function initializeMusicPlayer() {
 
             currentTime.textContent =
                 formatTime(audio.currentTime);
-
         }
     });
 
@@ -2187,7 +2196,6 @@ function initializeMusicPlayer() {
             nowTitle.textContent = "Playlist Finished 🎵";
 
             nowArtist.textContent = "Search another song";
-
         }
     });
 
@@ -2199,7 +2207,6 @@ function initializeMusicPlayer() {
 
             audio.currentTime =
                 (Number(progress.value) / 100) * audio.duration;
-
         }
     });
 
@@ -2210,9 +2217,7 @@ function initializeMusicPlayer() {
         () => {
 
             if (currentIndex > 0) {
-
                 selectSong(currentIndex - 1,true);
-
             }
         }
     );
@@ -2224,9 +2229,7 @@ function initializeMusicPlayer() {
         () => {
 
             if (currentIndex < songs.length - 1) {
-
                 selectSong(currentIndex + 1,true);
-
             }
         }
     );
@@ -2241,10 +2244,7 @@ function initializeMusicPlayer() {
             ? "🔄 Auto Play: ON"
             : "⏸ Auto Play: OFF";
 
-        autoPlayBtn.classList.toggle(
-            "on",
-            autoPlayEnabled
-        );
+        autoPlayBtn.classList.toggle("on",autoPlayEnabled);
     });
 
     /* MUTE */
@@ -2287,7 +2287,7 @@ function initializeMusicPlayer() {
 
     document.getElementById("likeBtn").addEventListener(
         "click",
-        event => {
+        () => {
 
             if (!currentSong) {
 
@@ -2309,7 +2309,6 @@ function initializeMusicPlayer() {
             } else {
 
                 favourites.push(currentSong);
-
             }
 
             localStorage.setItem(
@@ -2321,11 +2320,10 @@ function initializeMusicPlayer() {
         }
     );
 
-    /* FULL SONG BUTTON */
+    /* FULL SONG */
 
     document.getElementById("fullSongBtn").addEventListener(
-        "click",
-        listenFullSong
+        "click",listenFullSong
     );
 
     /* DOWNLOAD PREVIEW */
@@ -2412,8 +2410,7 @@ function initializeMusicPlayer() {
                 );
 
             window.open(
-                "https://wa.me/?text=" +
-                encodeURIComponent(message),
+                "https://wa.me/?text=" + encodeURIComponent(message),
                 "_blank",
                 "noopener,noreferrer"
             );
@@ -2434,15 +2431,10 @@ function initializeMusicPlayer() {
             }
 
             const data = {
-
                 title: currentSong.title,
-
-                text:
-                    "🎵 " + currentSong.title +
+                text: "🎵 " + currentSong.title +
                     " by " + currentSong.artist,
-
                 url: currentSong.link || window.location.href
-
             };
 
             try {
@@ -2458,13 +2450,11 @@ function initializeMusicPlayer() {
                     );
 
                     alert("Song link copied!");
-
                 }
 
             } catch(error) {
 
                 console.log("Share cancelled");
-
             }
         }
     );
@@ -2482,28 +2472,23 @@ function initializeMusicPlayer() {
                 return;
             }
 
-            const link =
-                currentSong.link || window.location.href;
+            const link = currentSong.link || window.location.href;
 
             try {
 
                 await navigator.clipboard.writeText(link);
 
-                const button =
-                    document.getElementById("copyBtn");
+                const button = document.getElementById("copyBtn");
 
                 button.textContent = "✓ Copied!";
 
                 setTimeout(() => {
-
                     button.textContent = "🔗 Copy Link";
-
                 },1500);
 
             } catch(error) {
 
                 prompt("Copy this link:",link);
-
             }
         }
     );
@@ -2517,9 +2502,7 @@ function initializeMusicPlayer() {
         const query = searchInput.value.trim();
 
         if (query) {
-
             searchSongs(query);
-
         }
     });
 
@@ -2529,10 +2512,8 @@ function initializeMusicPlayer() {
 
 }
 
+/* END APPLICATION */
 
-/* =====================================
-   END OF APPLICATION
-===================================== */
 </script>
 
 </body>
