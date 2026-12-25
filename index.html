@@ -948,6 +948,151 @@ button { cursor: pointer; }
         transition-duration: .01ms !important;
     }
 }
+
+/* ================= FAVOURITES & HISTORY ================= */
+
+#musicApp .libraryTabs {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 8px;
+    margin-top: 18px;
+}
+
+#musicApp .libraryTab {
+    padding: 12px 5px;
+    color: #c9c3df;
+    background: #151436;
+    border: 1px solid #39305f;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+#musicApp .libraryTab.active {
+    color: white;
+    background: linear-gradient(120deg,#7139ff,#ed35ca);
+    border-color: #d35aff;
+    box-shadow: 0 0 15px #a329d633;
+}
+
+#musicApp .librarySection {
+    display: none;
+}
+
+#musicApp .librarySection.active {
+    display: block;
+}
+
+#musicApp .libraryList {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 15px;
+    max-height: 570px;
+    overflow-y: auto;
+}
+
+#musicApp .libraryItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #11102c;
+    border: 1px solid #302653;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+#musicApp .libraryItem:hover {
+    background: #21143d;
+    border-color: #a34be4;
+    transform: translateY(-2px);
+}
+
+#musicApp .libraryItem img {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+#musicApp .libraryInfo {
+    flex: 1;
+    min-width: 0;
+}
+
+#musicApp .libraryInfo strong,
+#musicApp .libraryInfo small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#musicApp .libraryInfo strong {
+    font-size: 13px;
+}
+
+#musicApp .libraryInfo small {
+    margin-top: 5px;
+    color: #aaa4ca;
+    font-size: 11px;
+}
+
+#musicApp .libraryItem button {
+    border: none;
+    background: transparent;
+    color: #ed8bff;
+    padding: 7px;
+    font-size: 18px;
+}
+
+#musicApp .removeLibrary {
+    color: #ff648e !important;
+}
+
+#musicApp .clearHistory {
+    width: 100%;
+    padding: 10px;
+    margin-top: 12px;
+    border: 1px solid #8d355f;
+    border-radius: 10px;
+    background: #30152e;
+    color: #ff9ac2;
+    font-weight: bold;
+}
+
+#musicApp .libraryEmpty {
+    padding: 35px 10px;
+    text-align: center;
+    color: #aaa4ca;
+    line-height: 1.9;
+}
+
+#musicApp .historyDate {
+    color: #c98cff;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+@media(max-width:450px) {
+    #musicApp .libraryTab {
+        font-size: 10px;
+        padding: 10px 3px;
+    }
+
+    #musicApp .libraryItem {
+        gap: 7px;
+        padding: 8px;
+    }
+
+    #musicApp .libraryItem img {
+        width: 45px;
+        height: 45px;
+    }
+}
+
 </style>
 </head>
 
@@ -1322,23 +1467,93 @@ button { cursor: pointer; }
         </section>
 
 
-        <aside class="sidePanel">
+        
+<aside class="sidePanel">
 
-            <div class="panelHeader">
-                <h2><span>♫</span> Search Results</h2>
-                <span id="resultCount">0 songs</span>
+    <div class="panelHeader">
+        <h2><span>♫</span> Music Library</h2>
+        <span id="resultCount">0 songs</span>
+    </div>
+
+    <!-- LIBRARY NAVIGATION -->
+
+    <div class="libraryTabs">
+
+        <button class="libraryTab active"
+                data-tab="searchSection">
+            🔍 Search
+        </button>
+
+        <button class="libraryTab"
+                data-tab="favouriteSection">
+            ❤️ Favourites
+        </button>
+
+        <button class="libraryTab"
+                data-tab="historySection">
+            🕘 History
+        </button>
+
+    </div>
+
+    <!-- SEARCH SECTION -->
+
+    <section id="searchSection"
+             class="librarySection active">
+
+        <div class="results" id="results">
+
+            <div class="empty">
+                🎵<br>
+                Search any song to begin.
+                <br>
+                Try Arijit Singh, Tum Se, Kesariya.
             </div>
 
-            <div class="results" id="results">
-                <div class="empty">
-                    🎵<br>
-                    Search any song to begin.
-                    <br>
-                    Try Arijit Singh, Tum Se, Kesariya.
-                </div>
+        </div>
+
+    </section>
+
+    <!-- FAVOURITES SECTION -->
+
+    <section id="favouriteSection"
+             class="librarySection">
+
+        <div class="libraryList" id="favouritesList">
+
+            <div class="libraryEmpty">
+                ❤️<br>
+                No favourite songs yet.
+                <br>
+                Press ♡ while playing a song.
             </div>
 
-        </aside>
+        </div>
+
+    </section>
+
+    <!-- HISTORY SECTION -->
+
+    <section id="historySection"
+             class="librarySection">
+
+        <button class="clearHistory" id="clearHistoryBtn">
+            🗑 Clear Listening History
+        </button>
+
+        <div class="libraryList" id="historyList">
+
+            <div class="libraryEmpty">
+                🕘<br>
+                Your listening history is empty.
+            </div>
+
+        </div>
+
+    </section>
+
+</aside>
+
 
     </main>
 
@@ -2249,12 +2464,18 @@ function initializeMusicPlayer() {
     document.getElementById("tagName").textContent =
         CONFIG.profileName;
 
-    let songs = [];
-    let currentIndex = -1;
-    let currentSong = null;
 
-    let autoPlayEnabled = true;
-    let favourites = [];
+let songs = [];
+let currentIndex = -1;
+let currentSong = null;
+
+let autoPlayEnabled = true;
+let favourites = [];
+let listeningHistory = [];
+
+const FAVOURITES_KEY = "musicNoteFavourites";
+const HISTORY_KEY = "musicNoteHistory";
+
 
     /* FORMAT TIME */
 
@@ -2271,6 +2492,7 @@ function initializeMusicPlayer() {
     /* SAFE HTML */
 
     function escapeHTML(value) {
+        
 
         return String(value).replace(/[&<>"']/g,char => ({
             "&":"&amp;",
@@ -2280,6 +2502,356 @@ function initializeMusicPlayer() {
             "'":"&#39;"
         })[char]);
     }
+
+/* =====================================
+   FAVOURITES & LISTENING HISTORY
+===================================== */
+
+/* LOAD SAVED DATA */
+
+function loadLibrary() {
+
+    try {
+
+        const savedFavourites = JSON.parse(
+            localStorage.getItem(FAVOURITES_KEY) || "[]"
+        );
+
+        const savedHistory = JSON.parse(
+            localStorage.getItem(HISTORY_KEY) || "[]"
+        );
+
+        favourites = Array.isArray(savedFavourites)
+            ? savedFavourites : [];
+
+        listeningHistory = Array.isArray(savedHistory)
+            ? savedHistory : [];
+
+    } catch(error) {
+
+        favourites = [];
+        listeningHistory = [];
+    }
+}
+
+/* SAVE FAVOURITES */
+
+function saveFavourites() {
+
+    localStorage.setItem(
+        FAVOURITES_KEY,
+        JSON.stringify(favourites)
+    );
+}
+
+/* SAVE HISTORY */
+
+function saveHistory() {
+
+    localStorage.setItem(
+        HISTORY_KEY,
+        JSON.stringify(listeningHistory)
+    );
+}
+
+/* SWITCH LIBRARY TABS */
+
+document.querySelectorAll("#musicApp .libraryTab")
+.forEach(button => {
+
+    button.addEventListener("click",() => {
+
+        const target = button.dataset.tab;
+
+        document.querySelectorAll("#musicApp .libraryTab")
+        .forEach(tab => tab.classList.remove("active"));
+
+        document.querySelectorAll("#musicApp .librarySection")
+        .forEach(section => section.classList.remove("active"));
+
+        button.classList.add("active");
+
+        document.getElementById(target)
+            .classList.add("active");
+
+        if(target === "favouriteSection") {
+            renderFavourites();
+        }
+
+        if(target === "historySection") {
+            renderHistory();
+        }
+    });
+});
+
+/* RECORD LISTENING HISTORY */
+
+function addToHistory(song) {
+
+    if(!song) return;
+
+    const historySong = {
+        title: song.title,
+        artist: song.artist,
+        album: song.album,
+        artwork: song.artwork,
+        preview: song.preview,
+        link: song.link,
+        genre: song.genre,
+        duration: song.duration,
+        playedAt: new Date().toISOString()
+    };
+
+    // Move repeated songs to the top.
+
+    listeningHistory = listeningHistory.filter(item =>
+        item.link !== song.link
+    );
+
+    listeningHistory.unshift(historySong);
+
+    // Keep the latest 50 unique songs.
+
+    listeningHistory = listeningHistory.slice(0,50);
+
+    saveHistory();
+
+    renderHistory();
+}
+
+/* RENDER FAVOURITES */
+
+function renderFavourites() {
+
+    const container = document.getElementById("favouritesList");
+
+    if(!favourites.length) {
+
+        container.innerHTML = `
+            <div class="libraryEmpty">
+                ❤️<br>
+                No favourite songs yet.
+                <br>
+                Press ♡ while playing a song.
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = favourites.map((song,index) => `
+
+        <div class="libraryItem">
+
+            <img src="${escapeHTML(song.artwork)}" alt="">
+
+            <div class="libraryInfo">
+
+                <strong>${escapeHTML(song.title)}</strong>
+
+                <small>${escapeHTML(song.artist)}</small>
+
+            </div>
+
+            <button class="playStored"
+                    data-type="favourite"
+                    data-index="${index}"
+                    aria-label="Play favourite">
+                ▶
+            </button>
+
+            <button class="removeLibrary"
+                    data-type="favourite"
+                    data-index="${index}"
+                    aria-label="Remove favourite">
+                ♥
+            </button>
+
+        </div>
+
+    `).join("");
+}
+
+/* RENDER HISTORY */
+
+function renderHistory() {
+
+    const container = document.getElementById("historyList");
+
+    if(!listeningHistory.length) {
+
+        container.innerHTML = `
+            <div class="libraryEmpty">
+                🕘<br>
+                Your listening history is empty.
+            </div>
+        `;
+
+        return;
+    }
+
+    container.innerHTML = listeningHistory.map((song,index) => {
+
+        const date = new Date(song.playedAt);
+
+        const formattedDate = date.toLocaleString();
+
+        return `
+
+            <div class="libraryItem">
+
+                <img src="${escapeHTML(song.artwork)}" alt="">
+
+                <div class="libraryInfo">
+
+                    <strong>${escapeHTML(song.title)}</strong>
+
+                    <small>${escapeHTML(song.artist)}</small>
+
+                    <div class="historyDate">
+                        ${escapeHTML(formattedDate)}
+                    </div>
+
+                </div>
+
+                <button class="playStored"
+                        data-type="history"
+                        data-index="${index}"
+                        aria-label="Play history song">
+                    ▶
+                </button>
+
+            </div>
+
+        `;
+
+    }).join("");
+}
+
+/* PLAY SONG FROM LIBRARY */
+
+async function playStoredSong(song) {
+
+    if(!song) return;
+
+    currentSong = song;
+
+    // Do not destroy the existing search results.
+
+    currentIndex = -1;
+
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+
+    cover.src = song.artwork;
+    nowCover.src = song.artwork;
+
+    songTitle.textContent = song.title;
+    artist.textContent = song.artist;
+
+    songMeta.textContent =
+        "♫ " + song.album + " • " + song.genre;
+
+    nowTitle.textContent = song.title;
+    nowArtist.textContent = song.artist;
+
+    progress.value = 0;
+    currentTime.textContent = "0:00";
+
+    duration.textContent = formatTime(song.duration);
+
+    updateLikeButton();
+
+    if(!song.preview) {
+
+        playBtn.textContent = "↗";
+
+        songMeta.textContent += " • Preview unavailable";
+
+        return;
+    }
+
+    audio.src = song.preview;
+    audio.load();
+
+    try {
+
+        await audio.play();
+
+    } catch(error) {
+
+        console.log("Playback requires user interaction.");
+    }
+}
+
+/* LIBRARY BUTTON EVENTS */
+
+document.addEventListener("click",event => {
+
+    const playButton = event.target.closest(
+        "#musicApp .playStored"
+    );
+
+    const removeButton = event.target.closest(
+        "#musicApp .removeLibrary"
+    );
+
+    if(playButton) {
+
+        const index = Number(playButton.dataset.index);
+
+        const type = playButton.dataset.type;
+
+        const collection = type === "favourite"
+            ? favourites
+            : listeningHistory;
+
+        playStoredSong(collection[index]);
+
+        return;
+    }
+
+    if(removeButton) {
+
+        const index = Number(removeButton.dataset.index);
+
+        favourites.splice(index,1);
+
+        saveFavourites();
+
+        renderFavourites();
+
+        updateLikeButton();
+    }
+});
+
+/* CLEAR HISTORY */
+
+document.getElementById("clearHistoryBtn")
+.addEventListener("click",() => {
+
+    if(!listeningHistory.length) return;
+
+    if(!confirm("Are you sure you want to clear your listening history?")) {
+        return;
+    }
+
+    listeningHistory = [];
+
+    saveHistory();
+
+    renderHistory();
+});
+
+/* INITIALIZE LIBRARY */
+
+loadLibrary();
+
+renderFavourites();
+
+renderHistory();
+
 
     /* SEARCH SONGS */
 
@@ -2405,6 +2977,8 @@ function initializeMusicPlayer() {
 
         currentIndex = index;
         currentSong = song;
+        // Automatically save selected song to listening history.
+        addToHistory(song);
 
         audio.pause();
         audio.removeAttribute("src");
@@ -2621,64 +3195,68 @@ function initializeMusicPlayer() {
         }
     );
 
-    /* FAVOURITES */
 
-    try {
+/* =====================================
+   FAVOURITES SYSTEM
+===================================== */
 
-        favourites = JSON.parse(
-            localStorage.getItem("musicNoteFavourites") || "[]"
-        );
+function updateLikeButton() {
 
-        if (!Array.isArray(favourites)) favourites = [];
+    const exists = currentSong && favourites.some(song =>
+        song.link === currentSong.link
+    );
 
-    } catch(error) {
+    document.getElementById("likeBtn").textContent =
+        exists ? "♥" : "♡";
+}
 
-        favourites = [];
-    }
+/* ADD OR REMOVE FAVOURITE */
 
-    function updateLikeButton() {
+document.getElementById("likeBtn").addEventListener(
+    "click",
+    () => {
 
-        const exists = currentSong && favourites.some(song =>
+        if(!currentSong) {
+
+            alert("Select a song first.");
+
+            return;
+        }
+
+        const exists = favourites.some(song =>
             song.link === currentSong.link
         );
 
-        document.getElementById("likeBtn").textContent =
-            exists ? "♥" : "♡";
-    }
+        if(exists) {
 
-    document.getElementById("likeBtn").addEventListener(
-        "click",
-        () => {
-
-            if (!currentSong) {
-
-                alert("Select a song first.");
-                return;
-            }
-
-            const exists = favourites.some(song =>
-                song.link === currentSong.link
+            favourites = favourites.filter(song =>
+                song.link !== currentSong.link
             );
 
-            if (exists) {
+        } else {
 
-                favourites = favourites.filter(song =>
-                    song.link !== currentSong.link
-                );
+            favourites.push({
 
-            } else {
+                title: currentSong.title,
+                artist: currentSong.artist,
+                album: currentSong.album,
+                artwork: currentSong.artwork,
+                preview: currentSong.preview,
+                link: currentSong.link,
+                genre: currentSong.genre,
+                duration: currentSong.duration
 
-                favourites.push(currentSong);
-            }
-
-            localStorage.setItem(
-                "musicNoteFavourites",
-                JSON.stringify(favourites)
-            );
-
-            updateLikeButton();
+            });
         }
-    );
+
+        saveFavourites();
+
+        renderFavourites();
+
+        updateLikeButton();
+    }
+);
+
 
     /* FULL SONG */
 
